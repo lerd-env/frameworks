@@ -1,0 +1,91 @@
+name: laravel-rust
+version: "0"
+label: Laravel for Rust
+color: "#ff2d20"
+public_dir: .
+
+# Built on Axum, so a project that also lists axum resolves here.
+based_on: axum
+
+detect:
+  - package:
+      file: Cargo.toml
+      name: laravel-rust
+
+# The server reads SERVER_PORT and SERVER_HOST, defaulting to 127.0.0.1:8000,
+# and the process env wins over .env, so the injected port always binds.
+dev_server:
+  command: cargo run -- serve
+  port: 8000
+  port_env_key: SERVER_PORT
+  host_env_key: SERVER_HOST
+  move_port: true
+
+env:
+  file: .env
+  example_file: .env.example
+  format: dotenv
+  # key:generate needs a compiled binary, so the key is written directly.
+  key_generation:
+    env_key: APP_KEY
+    fallback_prefix: "base64:"
+  services:
+    postgres:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "postgres://"
+        - key: DATABASE_URL
+          value_prefix: "postgresql://"
+      vars:
+        - "DB_CONNECTION=postgres"
+        - "DATABASE_URL=postgres://postgres:lerd@lerd-postgres:5432/{{site}}"
+    mysql:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "mysql://"
+      vars:
+        - "DB_CONNECTION=mysql"
+        - "DATABASE_URL=mysql://root:lerd@lerd-mysql:3306/{{site}}"
+    redis:
+      detect:
+        - key: REDIS_URL
+      vars:
+        - "REDIS_URL=redis://lerd-redis:6379/0"
+
+composer: "false"
+
+workers:
+  queue:
+    label: Queue
+    command: cargo run -- queue:work
+    restart: always
+    host: true
+  schedule:
+    label: Schedule
+    command: cargo run -- schedule:work
+    restart: always
+    host: true
+
+commands:
+  - name: migrate
+    label: Migrate
+    command: cargo run -- migrate
+    description: Run the database migrations
+    icon: database
+  - name: migrate-status
+    label: Migration status
+    command: cargo run -- migrate:status
+    description: Show which migrations have run
+  - name: seed
+    label: Seed
+    command: cargo run -- db:seed
+    description: Seed the database
+    confirm: true
+  - name: routes
+    label: Routes
+    command: cargo run -- route:list
+    description: List the registered routes
+  - name: test
+    label: Cargo test
+    command: cargo test
+    description: Run the tests
