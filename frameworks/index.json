@@ -286,6 +286,16 @@
       "detect": [
         {"package": {"file": "Cargo.toml", "name": "axum"}}
       ]
+    },
+    {
+      "name": "laravel-rust",
+      "label": "Laravel for Rust",
+      "versions": ["0"],
+      "latest": "0",
+      "based_on": "axum",
+      "detect": [
+        {"package": {"file": "Cargo.toml", "name": "laravel-rust"}}
+      ]
     }
   ],
   "packages": [

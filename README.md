@@ -46,11 +46,12 @@
   <img src=".github/logos/django.svg" width="44" height="44" alt="Django" title="Django">
   <img src=".github/logos/rails.svg" width="44" height="44" alt="Rails" title="Rails">
   <img src=".github/logos/axum.svg" width="44" height="44" alt="Axum" title="Axum">
+  <img src=".github/logos/laravel-rust.svg" width="44" height="44" alt="Laravel for Rust" title="Laravel for Rust">
 </p>
 
 When you run `lerd link` on a project, Lerd detects which framework it is and pulls the matching definition from this store — then it knows how to serve it, which workers to run, how to set up its `.env`, how to scaffold it, and how to health-check it. Everything is a versioned YAML file. Add a framework here and every Lerd install can use it within 24 hours, with no new Lerd release and no Go code.
 
-That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, Jigsaw, Sculpin, NestJS, Django, Rails, and Axum are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
+That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, and Laravel for Rust are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
 
 ## Not only PHP
 
@@ -113,6 +114,7 @@ All of it is data. None of it ships in the binary.
 | <img src=".github/logos/django.svg" width="28" height="28" alt=""> | **Django** | Python | `6` | `django` in requirements.txt or pyproject.toml |
 | <img src=".github/logos/rails.svg" width="28" height="28" alt=""> | **Rails** | Ruby | `8` | `rails` in Gemfile |
 | <img src=".github/logos/axum.svg" width="28" height="28" alt=""> | **Axum** | Rust | `0` | `axum` in Cargo.toml |
+| <img src=".github/logos/laravel-rust.svg" width="28" height="28" alt=""> | **Laravel for Rust** | Rust | `0` | `laravel-rust` in Cargo.toml |
 
 Don't see yours? [Add it](#contributing) — that's what this repo is for.
 
