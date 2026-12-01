@@ -251,6 +251,15 @@
       ]
     },
     {
+      "name": "hydephp",
+      "label": "HydePHP",
+      "versions": ["2"],
+      "latest": "2",
+      "detect": [
+        {"composer": "hyde/framework"}
+      ]
+    },
+    {
       "name": "nestjs",
       "label": "NestJS",
       "versions": ["12"],

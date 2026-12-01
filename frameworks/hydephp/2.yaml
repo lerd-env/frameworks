@@ -1,0 +1,52 @@
+name: hydephp
+version: "2"
+label: HydePHP
+color: "#8a2387"
+# HydePHP is a static site generator on Laravel Zero: php hyde build writes the
+# whole site to _site, and that folder is what nginx serves.
+public_dir: _site
+favicon: media/favicon.ico
+create: composer create-project hyde/hyde:^2.0
+php:
+  min: "8.2"
+  max: "8.5"
+
+detect:
+  - composer: hyde/framework
+
+env:
+  file: .env
+  example_file: .env.example
+  format: dotenv
+  url_key: SITE_URL
+
+composer: auto
+npm: auto
+
+setup:
+  - label: Build the site
+    command: php hyde build
+    default: true
+
+commands:
+  - name: build
+    label: Build the site
+    command: php hyde build
+    description: Regenerate _site from the source pages
+    output: text
+    icon: refresh
+  - name: build-rss
+    label: Build the RSS feed
+    command: php hyde build:rss
+    description: Write the RSS feed for the blog posts
+    output: text
+  - name: build-sitemap
+    label: Build the sitemap
+    command: php hyde build:sitemap
+    description: Write sitemap.xml
+    output: text
+  - name: build-search
+    label: Build the search index
+    command: php hyde build:search
+    description: Write the documentation search index
+    output: text
