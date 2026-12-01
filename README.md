@@ -19,6 +19,7 @@
   <img src=".github/logos/craft.svg" width="44" height="44" alt="Craft CMS" title="Craft CMS">
   <img src=".github/logos/drupal.svg" width="44" height="44" alt="Drupal" title="Drupal">
   <img src=".github/logos/expressionengine.svg" width="44" height="44" alt="ExpressionEngine" title="ExpressionEngine">
+  <img src=".github/logos/hydephp.svg" width="44" height="44" alt="HydePHP" title="HydePHP">
   <img src=".github/logos/jigsaw.svg" width="44" height="44" alt="Jigsaw" title="Jigsaw">
   <img src=".github/logos/joomla.svg" width="44" height="44" alt="Joomla!" title="Joomla!">
   <img src=".github/logos/kirby.svg" width="44" height="44" alt="Kirby" title="Kirby">
@@ -51,7 +52,7 @@
 
 When you run `lerd link` on a project, Lerd detects which framework it is and pulls the matching definition from this store — then it knows how to serve it, which workers to run, how to set up its `.env`, how to scaffold it, and how to health-check it. Everything is a versioned YAML file. Add a framework here and every Lerd install can use it within 24 hours, with no new Lerd release and no Go code.
 
-That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, and Laravel for Rust are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
+That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, HydePHP, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, and Laravel for Rust are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
 
 ## Not only PHP
 
@@ -86,6 +87,7 @@ All of it is data. None of it ships in the binary.
 | <img src=".github/logos/craft.svg" width="28" height="28" alt=""> | **Craft CMS** | `5` `4` | `craftcms/cms` in composer.json |
 | <img src=".github/logos/drupal.svg" width="28" height="28" alt=""> | **Drupal** | `11` `10` `9` `8` | `drupal/core-recommended` or `drupal/core` in composer.json |
 | <img src=".github/logos/expressionengine.svg" width="28" height="28" alt=""> | **ExpressionEngine** | `7` | `system/ee/ExpressionEngine/Boot/boot.php` file |
+| <img src=".github/logos/hydephp.svg" width="28" height="28" alt=""> | **HydePHP** | `2` | `hyde/framework` in composer.json |
 | <img src=".github/logos/jigsaw.svg" width="28" height="28" alt=""> | **Jigsaw** | `1` | `tightenco/jigsaw` in composer.json |
 | <img src=".github/logos/joomla.svg" width="28" height="28" alt=""> | **Joomla!** | `6` `5` | `administrator/manifests/files/joomla.xml` file |
 | <img src=".github/logos/kirby.svg" width="28" height="28" alt=""> | **Kirby** | `5` `4` | `getkirby/cms` in composer.json or `kirby/bootstrap.php` file |
