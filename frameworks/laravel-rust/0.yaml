@@ -20,6 +20,45 @@ dev_server:
   port_env_key: SERVER_PORT
   host_env_key: SERVER_HOST
   move_port: true
+  # The official starter's release line (0.x, the repository's default branch;
+  # main lags it) without its git history, named by the appended argument.
+  create: npx --yes giget@2 gh:laravel/rust#0.x
+  # The framework binds its own listener, so a restart shows the Rebuilding
+  # page; there is no socket to hand it.
+  build:
+    command: cargo build
+    watch: [src, Cargo.toml, Cargo.lock, build.rs, database/migrations, database/schema, .env]
+    page: compiling
+    # cargo's own lines start and end a build, also under cargo watch or
+    # nodemon, so those rebuilds reach the Build tab.
+    output:
+      start: '^\s*Compiling '
+      done: '^\s*Finished '
+      failed: '^error(\[E\d+\])?:'
+  tools:
+    - name: cargo-watch
+      binary: [cargo-watch]
+      why: rebuilds and restarts the server when you save, the command being `cargo watch -x run`
+      install: cargo install --locked cargo-watch
+    - name: mold
+      binary: [mold]
+      why: links the server faster than the default linker on Linux; your package manager has it
+      snippet:
+        files: [.cargo/config.toml, ~/.cargo/config.toml]
+        contains: fuse-ld=mold
+        content: |
+          [target.'cfg(target_os = "linux")']
+          rustflags = ["-C", "link-arg=-fuse-ld=mold"]
+    - name: sccache
+      binary: [sccache]
+      why: caches compiled dependencies across projects and clean builds
+      install: cargo install --locked sccache
+      snippet:
+        files: [.cargo/config.toml, ~/.cargo/config.toml]
+        contains: sccache
+        content: |
+          [build]
+          rustc-wrapper = "sccache"
 
 env:
   file: .env
@@ -51,10 +90,79 @@ env:
         - key: REDIS_URL
       vars:
         - "REDIS_URL=redis://lerd-redis:6379/0"
+    meilisearch:
+      detect:
+        - key: SEARCH_ENGINE
+          value_prefix: meilisearch
+      vars:
+        - SEARCH_ENGINE=meilisearch
+        - MEILISEARCH_HOST=http://lerd-meilisearch:7700
+        - SEARCH_PREFIX={{site}}_
+    rustfs:
+      detect:
+        - key: FILESYSTEM_DISK
+          value_prefix: s3
+        - key: AWS_ENDPOINT
+      vars:
+        - AWS_ACCESS_KEY_ID=lerd
+        - AWS_SECRET_ACCESS_KEY=lerdpassword
+        - AWS_DEFAULT_REGION=us-east-1
+        - AWS_BUCKET={{site}}
+        - AWS_ENDPOINT=http://lerd-rustfs:9000
+        - AWS_URL=http://localhost:9000/{{site}}
+        - AWS_USE_PATH_STYLE_ENDPOINT=true
+        - FILESYSTEM_DISK=s3
 
 composer: "false"
 
+# Runs on the host. A lerd older than host-side setup runs it in the PHP
+# container, where it fails on the missing cargo and changes nothing.
+setup:
+  - label: Migrate
+    command: cargo run -- migrate
+    default: true
+
+doctor:
+  migrate_command: migrate
+  checks:
+    # Runs on the host, where the toolchain is; the timeout covers a rebuild after a save.
+    - name: migrations
+      type: command
+      command: cargo run -q -- migrate:status
+      fail_if_output_contains: pending
+      unknown_on_error: true
+      timeout: 90
+      fix: migrate
+      detail: "There are pending migrations, run migrate to apply them."
+
 workers:
+  vite:
+    icon: vite
+    color: "#9135ff"
+    per_worktree: true
+    label: Vite
+    command: npm run dev:vite
+    restart: on-failure
+    host: true
+    check:
+      file: node_modules/vite
+    health:
+      url_file: public/hot
+  reverb:
+    label: Reverb WebSocket
+    icon: broadcast
+    command: cargo run -- reverb:start
+    restart: on-failure
+    host: true
+    proxy:
+      # Reverb serves the WebSocket on /app and the HTTP API on /apps.
+      path: /app
+      paths:
+        - /app
+        - /apps
+      port_env_key: REVERB_SERVER_PORT
+      default_port: 8080
+      upstream: host
   queue:
     label: Queue
     command: cargo run -- queue:work
