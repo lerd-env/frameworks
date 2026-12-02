@@ -1,0 +1,126 @@
+name: goravel
+version: "1"
+label: Goravel
+color: "#009fe8"
+public_dir: .
+
+detect:
+  - package:
+      file: go.mod
+      name: github.com/goravel/framework
+    version_file: go.mod
+    version_pattern: 'github\.com/goravel/framework v(\d+)\.'
+
+# The server reads APP_PORT and APP_HOST, defaulting to 127.0.0.1:3000. The
+# queue and the scheduler run inside it, so there are no workers to start.
+dev_server:
+  command: go run .
+  port: 3000
+  port_env_key: APP_PORT
+  host_env_key: APP_HOST
+  move_port: true
+  # The full template's release line (v1.18.x, the repository's default
+  # branch) without its git history; bump it with Goravel's minor releases.
+  # The installer cannot run without asking which template until a release
+  # ships its --no-interaction flag.
+  create: npx --yes giget@2 gh:goravel/goravel#v1.18.x
+  # Built before the server starts, and again only after a watched file
+  # changed, behind a Compiling page rather than a 502. Views load at runtime.
+  # Goravel binds its own listener, so a restart shows the Rebuilding page.
+  build:
+    command: go build -o /dev/null .
+    watch: [main.go, go.mod, go.sum, .env, app, bootstrap, config, database, routes]
+    page: compiling
+    # air's lines start and end a build when the dev command is air, which
+    # Goravel ships a config for, so its rebuilds reach the Build tab.
+    output:
+      start: '^building\.\.\.$'
+      done: '^running\.\.\.$'
+      failed: '^failed to build'
+  tools:
+    - name: air
+      binary: [air]
+      why: rebuilds and restarts the server when you save, the command being `air`
+      install: go install github.com/air-verse/air@latest
+
+env:
+  file: .env
+  example_file: .env.example
+  format: dotenv
+  url_key: APP_URL
+  services:
+    postgres:
+      detect:
+        - key: DB_CONNECTION
+          value_prefix: postgres
+      vars:
+        - DB_CONNECTION=postgres
+        - DB_HOST=lerd-postgres
+        - DB_PORT=5432
+        - DB_DATABASE={{site}}
+        - DB_USERNAME=postgres
+        - DB_PASSWORD=lerd
+    mysql:
+      detect:
+        - key: DB_CONNECTION
+          value_prefix: mysql
+      vars:
+        - DB_CONNECTION=mysql
+        - DB_HOST=lerd-mysql
+        - DB_PORT=3306
+        - DB_DATABASE={{site}}
+        - DB_USERNAME=root
+        - DB_PASSWORD=lerd
+    mailpit:
+      detect:
+        - key: MAIL_HOST
+      vars:
+        - MAIL_HOST=lerd-mailpit
+        - MAIL_PORT=1025
+
+composer: "false"
+
+# Run on the host by a lerd that reads go.mod, the only kind that detects this.
+setup:
+  # The key is the 32 characters Goravel's own key:generate writes, a length
+  # lerd's generated keys do not have.
+  - label: Generate key
+    command: go run . artisan key:generate
+    default: true
+  - label: Migrate
+    command: go run . artisan migrate
+    default: true
+
+doctor:
+  migrate_command: migrate
+
+commands:
+  - name: migrate
+    label: Migrate
+    command: go run . artisan migrate
+    description: Run the database migrations
+    icon: database
+  - name: migrate-status
+    label: Migration status
+    command: go run . artisan migrate:status
+    description: Show which migrations have run
+  - name: seed
+    label: Seed
+    command: go run . artisan db:seed
+    description: Seed the database
+    confirm: true
+  - name: routes
+    label: Routes
+    command: go run . artisan route:list
+    description: List the registered routes
+  # The installer writes the key; a clone without one runs this, as the
+  # manual installation does.
+  - name: key-generate
+    label: Generate key
+    command: go run . artisan key:generate
+    description: Write a new APP_KEY to .env
+    confirm: true
+  - name: test
+    label: Go test
+    command: go test ./...
+    description: Run the tests

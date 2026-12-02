@@ -48,11 +48,13 @@
   <img src=".github/logos/rails.svg" width="44" height="44" alt="Rails" title="Rails">
   <img src=".github/logos/axum.svg" width="44" height="44" alt="Axum" title="Axum">
   <img src=".github/logos/laravel-rust.svg" width="44" height="44" alt="Laravel for Rust" title="Laravel for Rust">
+  <img src=".github/logos/laravel-go.svg" width="44" height="44" alt="Laravel Go" title="Laravel Go">
+  <img src=".github/logos/goravel.svg" width="44" height="44" alt="Goravel" title="Goravel">
 </p>
 
 When you run `lerd link` on a project, Lerd detects which framework it is and pulls the matching definition from this store — then it knows how to serve it, which workers to run, how to set up its `.env`, how to scaffold it, and how to health-check it. Everything is a versioned YAML file. Add a framework here and every Lerd install can use it within 24 hours, with no new Lerd release and no Go code.
 
-That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, HydePHP, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, and Laravel for Rust are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
+That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, HydePHP, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, Laravel for Rust, Laravel Go and Goravel are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
 
 ## Not only PHP
 
@@ -64,7 +66,7 @@ These need a Lerd release that knows them, newer than 1.39. An older one ignores
 
 A single `frameworks/<name>/<version>.yaml` teaches Lerd to:
 
-- 🔎 **Auto-detect** the framework and its major version on `lerd link`, from lockfiles, marker files, or an entry in `composer.json`, `package.json`, `requirements.txt`, `pyproject.toml`, `Gemfile` or `Cargo.toml`
+- 🔎 **Auto-detect** the framework and its major version on `lerd link`, from lockfiles, marker files, or an entry in `composer.json`, `package.json`, `requirements.txt`, `pyproject.toml`, `Gemfile`, `Cargo.toml` or `go.mod`
 - 🐘 **Pin PHP** to the versions the framework supports, so the right runtime is selected automatically
 - 🌱 **Set up `.env`** — wire database, cache, and service hosts, generate app keys, and apply framework-specific defaults
 - ⚒️ **Run the right workers** — queue, schedule, Horizon, Reverb, a host-side Vite dev server, and more, each self-healing and idle-suspendable
@@ -117,6 +119,8 @@ All of it is data. None of it ships in the binary.
 | <img src=".github/logos/rails.svg" width="28" height="28" alt=""> | **Rails** | Ruby | `8` | `rails` in Gemfile |
 | <img src=".github/logos/axum.svg" width="28" height="28" alt=""> | **Axum** | Rust | `0` | `axum` in Cargo.toml |
 | <img src=".github/logos/laravel-rust.svg" width="28" height="28" alt=""> | **Laravel for Rust** | Rust | `0` | `laravel-rust` in Cargo.toml |
+| <img src=".github/logos/laravel-go.svg" width="28" height="28" alt=""> | **Laravel Go** | Go | `0` | `go.laravel.com` in go.mod |
+| <img src=".github/logos/goravel.svg" width="28" height="28" alt=""> | **Goravel** | Go | `1` | `github.com/goravel/framework` in go.mod |
 
 Don't see yours? [Add it](#contributing) — that's what this repo is for.
 
@@ -275,7 +279,9 @@ workers:
     host: true           # there is no container to run it in
 ```
 
-`package:` reads `package.json`, `requirements.txt`, `pyproject.toml`, `Gemfile` or `Cargo.toml`. Detect with it and never with `file:`, and keep the scaffold command under `dev_server` rather than at the top level: a Lerd that predates these keys ignores both, while a `file:` rule or a top-level `create` would make it serve the project as PHP. The [framework definitions guide](https://lerd.sh/usage/framework-definitions) covers the rest.
+A server that has to compile first, as Axum, Laravel for Rust and Laravel Go do, also declares `build` (what to run and which paths to watch), and may declare `socket` and suggested `tools`; see [Servers that compile first](https://lerd.sh/usage/framework-definitions#servers-that-compile-first).
+
+`package:` reads `package.json`, `requirements.txt`, `pyproject.toml`, `Gemfile`, `Cargo.toml` or `go.mod`. Detect with it and never with `file:`, and keep the scaffold command under `dev_server` rather than at the top level: a Lerd that predates these keys ignores both, while a `file:` rule or a top-level `create` would make it serve the project as PHP. The [framework definitions guide](https://lerd.sh/usage/framework-definitions) covers the rest.
 
 ### Package definitions
 
