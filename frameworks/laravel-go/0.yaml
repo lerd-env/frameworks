@@ -1,0 +1,181 @@
+name: laravel-go
+version: "0"
+label: Laravel Go
+color: "#ff2d20"
+public_dir: .
+
+detect:
+  - package:
+      file: go.mod
+      name: go.laravel.com
+
+# The server reads SERVER_PORT and SERVER_HOST, defaulting to 127.0.0.1:8000,
+# and the process env wins over .env, so the injected port always binds.
+dev_server:
+  command: go run .
+  # Installed with mise when the host has none of these.
+  runtime: {name: go, label: Go, binary: [go]}
+  port: 8000
+  port_env_key: SERVER_PORT
+  host_env_key: SERVER_HOST
+  move_port: true
+  # The official starter's release line (0.x, the repository's default branch;
+  # main lags it) without its git history, named by the appended argument.
+  create: npx --yes giget@2 gh:laravel/go#0.x
+  # Built before the server starts, and again only after a watched file
+  # changed, behind a Compiling page rather than a 502. Views and the schema
+  # are embedded in the binary, so they count as sources too. The framework
+  # binds its own listener, so a restart shows the Rebuilding page.
+  build:
+    command: go build -o /dev/null .
+    watch: [main.go, go.mod, .env, bootstrap, commands, database, events, handlers, jobs, listeners, models, routes, services, resources/views]
+    page: compiling
+    # air's lines start and end a build when the dev command is air, so its
+    # rebuilds reach the Build tab; go run prints none.
+    output:
+      start: '^building\.\.\.$'
+      done: '^running\.\.\.$'
+      failed: '^failed to build'
+  tools:
+    - name: air
+      binary: [air]
+      why: rebuilds and restarts the server when you save, the command being `air`
+      install: go install github.com/air-verse/air@latest
+
+env:
+  file: .env
+  example_file: .env.example
+  format: dotenv
+  # key:generate needs a compiled binary, so the key is written directly.
+  key_generation:
+    env_key: APP_KEY
+    fallback_prefix: "base64:"
+  services:
+    postgres:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "postgres://"
+        - key: DATABASE_URL
+          value_prefix: "postgresql://"
+      vars:
+        - "DATABASE_URL=postgres://postgres:lerd@lerd-postgres:5432/{{site}}"
+    mysql:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "mysql://"
+      vars:
+        - "DATABASE_URL=mysql://root:lerd@lerd-mysql:3306/{{site}}"
+    redis:
+      detect:
+        - key: REDIS_URL
+      vars:
+        - "REDIS_URL=redis://lerd-redis:6379/0"
+    meilisearch:
+      detect:
+        - key: SEARCH_ENGINE
+          value_prefix: meilisearch
+      vars:
+        - SEARCH_ENGINE=meilisearch
+        - MEILISEARCH_HOST=http://lerd-meilisearch:7700
+        - SEARCH_PREFIX={{site}}_
+    rustfs:
+      detect:
+        - key: FILESYSTEM_DISK
+          value_prefix: s3
+        - key: AWS_ENDPOINT
+      vars:
+        - AWS_ACCESS_KEY_ID=lerd
+        - AWS_SECRET_ACCESS_KEY=lerdpassword
+        - AWS_DEFAULT_REGION=us-east-1
+        - AWS_BUCKET={{site}}
+        - AWS_ENDPOINT=http://lerd-rustfs:9000
+        - AWS_URL=http://localhost:9000/{{site}}
+        - AWS_USE_PATH_STYLE_ENDPOINT=true
+        - FILESYSTEM_DISK=s3
+
+composer: "false"
+
+# Run on the host by a lerd that reads go.mod, the only kind that detects this.
+setup:
+  - label: Migrate
+    command: go run . migrate
+    default: true
+  - label: Seed
+    command: go run . db:seed
+    default: false
+
+doctor:
+  migrate_command: migrate
+  checks:
+    # Runs on the host, where the toolchain is; the timeout covers a rebuild after a save.
+    - name: migrations
+      type: command
+      command: go run . migrate:status
+      fail_if_output_contains: pending
+      unknown_on_error: true
+      timeout: 90
+      fix: migrate
+      detail: "There are pending migrations, run migrate to apply them."
+
+workers:
+  vite:
+    icon: vite
+    color: "#9135ff"
+    per_worktree: true
+    label: Vite
+    command: npm run dev:vite
+    restart: on-failure
+    host: true
+    check:
+      file: node_modules/vite
+    health:
+      url_file: public/hot
+  reverb:
+    label: Reverb WebSocket
+    icon: broadcast
+    command: go run . reverb:start
+    restart: on-failure
+    host: true
+    proxy:
+      # Reverb serves the WebSocket on /app and the HTTP API on /apps.
+      path: /app
+      paths:
+        - /app
+        - /apps
+      port_env_key: REVERB_SERVER_PORT
+      default_port: 8080
+      upstream: host
+  queue:
+    label: Queue
+    command: go run . queue:work
+    restart: always
+    host: true
+  schedule:
+    label: Schedule
+    command: go run . schedule:work
+    restart: always
+    host: true
+
+commands:
+  - name: migrate
+    label: Migrate
+    command: go run . migrate
+    description: Run the database migrations
+    icon: database
+  - name: migrate-status
+    label: Migration status
+    command: go run . migrate:status
+    description: Show which migrations have run
+  - name: seed
+    label: Seed
+    command: go run . db:seed
+    description: Seed the database
+    confirm: true
+  - name: routes
+    label: Routes
+    command: go run . route:list
+    description: List the registered routes
+  - name: test
+    label: Go test
+    command: go test ./...
+    description: Run the tests

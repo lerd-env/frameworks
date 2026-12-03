@@ -305,6 +305,24 @@
       "detect": [
         {"package": {"file": "Cargo.toml", "name": "laravel-rust"}}
       ]
+    },
+    {
+      "name": "laravel-go",
+      "label": "Laravel Go",
+      "versions": ["0"],
+      "latest": "0",
+      "detect": [
+        {"package": {"file": "go.mod", "name": "go.laravel.com"}}
+      ]
+    },
+    {
+      "name": "goravel",
+      "label": "Goravel",
+      "versions": ["1"],
+      "latest": "1",
+      "detect": [
+        {"package": {"file": "go.mod", "name": "github.com/goravel/framework"}, "version_file": "go.mod", "version_pattern": "github\\.com/goravel/framework v(\\d+)\\."}
+      ]
     }
   ],
   "packages": [
