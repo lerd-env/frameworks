@@ -13,6 +13,8 @@ detect:
 
 dev_server:
   command: sh -c 'exec bin/rails server --binding "$HOST"'
+  # Installed with mise when the host has none of these.
+  runtime: {name: ruby, label: Ruby, binary: [ruby, gem]}
   port: 3000
   move_port: true
   create: gem exec -v ~>8.0 rails new

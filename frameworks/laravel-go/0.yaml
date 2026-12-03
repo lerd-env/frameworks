@@ -13,6 +13,8 @@ detect:
 # and the process env wins over .env, so the injected port always binds.
 dev_server:
   command: go run .
+  # Installed with mise when the host has none of these.
+  runtime: {name: go, label: Go, binary: [go]}
   port: 8000
   port_env_key: SERVER_PORT
   host_env_key: SERVER_HOST

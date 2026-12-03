@@ -15,6 +15,8 @@ detect:
 # queue and the scheduler run inside it, so there are no workers to start.
 dev_server:
   command: go run .
+  # Installed with mise when the host has none of these.
+  runtime: {name: go, label: Go, binary: [go]}
   port: 3000
   port_env_key: APP_PORT
   host_env_key: APP_HOST

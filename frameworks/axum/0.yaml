@@ -14,6 +14,8 @@ detect:
 # catalog's rust plugin does.
 dev_server:
   command: cargo run
+  # Installed with mise when the host has none of these.
+  runtime: {name: rust, label: Rust, binary: [cargo]}
   port: 3000
   # Built before the server starts, and again only after a watched file
   # changed, behind a Compiling page rather than a 502.

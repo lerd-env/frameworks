@@ -20,6 +20,8 @@ detect:
 # site's domain, for example '.test'.
 dev_server:
   command: sh -c 'p=python3; [ -x .venv/bin/python ] && p=.venv/bin/python; exec $p manage.py runserver "$HOST:$PORT"'
+  # Installed with mise when the host has none of these.
+  runtime: {name: python, label: Python, binary: [python3]}
   port: 8000
   move_port: true
 
