@@ -442,7 +442,7 @@ event handlers and external references, then paints it in the declared colour.
 Not a full colour logo, and not a wordmark, which is unreadable at the size this
 renders. Take the mark, not the lockup.
 
-The coloured tiles in this README are not the marks themselves. `.github/scripts/readme_logos.py` paints each one in its declared colour on a white tile, so GitHub shows it in either theme, and writes the result to `.github/logos/`. Run it again whenever a mark or a colour changes.
+The coloured tiles in this README are not the marks themselves. `.github/scripts/readme_logos.py` paints each one in its declared colour on a white tile, so GitHub shows it in either theme, and writes the result to `.github/logos/`, plus every tile in one `.github/logos.svg` that lerd's own README shows. Run it again whenever a framework, its mark or its colour changes, or CI flags the logos as stale.
 
 ```svg
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="…"/></svg>

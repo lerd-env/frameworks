@@ -53,11 +53,35 @@ def runtime_badge(name: str, definition: dict) -> str:
     return mark.read_text()
 
 
+# One image of every tile, which lerd's own README embeds by URL so it lists
+# the store without a commit of its own whenever a tile is added.
+STRIP_COLUMNS = 17
+CELL = 74  # a 64 tile plus the gap to the next
+
+
+def strip(tiles: list[str]) -> str:
+    # Variants drawing the same tile show once.
+    tiles = list(dict.fromkeys(tiles))
+    if not tiles:
+        sys.exit("no tiles to put in .github/logos.svg")
+    rows = [tiles[i:i + STRIP_COLUMNS] for i in range(0, len(tiles), STRIP_COLUMNS)]
+    width = min(len(tiles), STRIP_COLUMNS) * CELL - 10
+    height = len(rows) * CELL - 10
+    out = []
+    for r, row in enumerate(rows):
+        left = (width - (len(row) * CELL - 10)) // 2
+        for c, tile in enumerate(row):
+            placed = f'<svg x="{left + c * CELL}" y="{r * CELL}" width="64" height="64" viewBox="0 0 64 64"'
+            out.append(tile.strip().replace('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"', placed, 1))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}">' + "".join(out) + "</svg>\n"
+
+
 def main() -> None:
     index = json.loads((ROOT / "frameworks" / "index.json").read_text())
     OUT.mkdir(exist_ok=True)
     marks = [(ROOT / "frameworks" / f"{e['name']}.svg") for e in index["frameworks"]]
     texts = [m.read_text() for m in marks if m.exists()]
+    tiles = []
     for entry in index["frameworks"]:
         name = entry["name"]
         mark = ROOT / "frameworks" / f"{name}.svg"
@@ -70,8 +94,11 @@ def main() -> None:
         text = mark.read_text()
         # Only a copy that runs on a dev server is badged, so the PHP original keeps a plain tile.
         badge = runtime_badge(name, definition) if texts.count(text) > 1 and definition.get("dev_server") else ""
-        (OUT / f"{name}.svg").write_text(render(text, color, badge))
+        tiles.append(render(text, color, badge))
+        (OUT / f"{name}.svg").write_text(tiles[-1])
         print(f"wrote .github/logos/{name}.svg")
+    (ROOT / ".github" / "logos.svg").write_text(strip(tiles))
+    print("wrote .github/logos.svg")
 
 
 if __name__ == "__main__":

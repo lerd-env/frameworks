@@ -8,6 +8,30 @@ on:
 # that disappeared or changed type, and reports a value no published definition
 # has used before.
 jobs:
+  # lerd's README embeds .github/logos.svg by URL, so a stale strip shows there.
+  logos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml
+
+      - name: Check the strip
+        run: python3 -B .github/scripts/test_readme_logos.py
+
+      - name: Render the logos
+        run: python3 -B .github/scripts/readme_logos.py
+
+      - name: The logos must match the marks
+        run: |
+          if [ -n "$(git status --porcelain .github/logos .github/logos.svg)" ]; then
+            echo "The README logos are stale. Run .github/scripts/readme_logos.py and commit the result."
+            git status --short .github/logos .github/logos.svg
+            exit 1
+          fi
+
   schema-guard:
     runs-on: ubuntu-latest
     steps:
