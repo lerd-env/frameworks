@@ -28,7 +28,7 @@ dev_server:
   # binds its own listener, so a restart shows the Rebuilding page.
   build:
     command: go build -o /dev/null .
-    watch: [main.go, go.mod, go.sum, .env, bootstrap, commands, database, events, handlers, jobs, listeners, models, routes, services, resources/views]
+    watch: [main.go, go.mod, .env, bootstrap, commands, database, events, handlers, jobs, listeners, models, routes, services, resources/views]
     page: compiling
     # air's lines start and end a build when the dev command is air, so its
     # rebuilds reach the Build tab; go run prints none.

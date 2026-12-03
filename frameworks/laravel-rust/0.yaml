@@ -29,7 +29,7 @@ dev_server:
   # page; there is no socket to hand it.
   build:
     command: cargo build
-    watch: [src, Cargo.toml, Cargo.lock, build.rs, database/migrations, database/schema, .env]
+    watch: [src, Cargo.toml, build.rs, database/migrations, database/schema, .env]
     page: compiling
     # cargo's own lines start and end a build, also under cargo watch or
     # nodemon, so those rebuilds reach the Build tab.

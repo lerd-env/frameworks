@@ -21,7 +21,7 @@ dev_server:
   # changed, behind a Compiling page rather than a 502.
   build:
     command: cargo build
-    watch: [src, crates, migrations, Cargo.toml, Cargo.lock, build.rs, .env]
+    watch: [src, crates, migrations, Cargo.toml, build.rs, .env]
     page: compiling
     # cargo's own lines start and end a build, also under cargo watch or
     # nodemon, so those rebuilds reach the Build tab.

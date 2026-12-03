@@ -31,7 +31,7 @@ dev_server:
   # Goravel binds its own listener, so a restart shows the Rebuilding page.
   build:
     command: go build -o /dev/null .
-    watch: [main.go, go.mod, go.sum, .env, app, bootstrap, config, database, routes]
+    watch: [main.go, go.mod, .env, app, bootstrap, config, database, routes]
     page: compiling
     # air's lines start and end a build when the dev command is air, which
     # Goravel ships a config for, so its rebuilds reach the Build tab.
