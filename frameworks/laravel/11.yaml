@@ -167,6 +167,7 @@ workers:
     color: "#9135ff"
     per_worktree: true
     replaces_build: true
+    per_instance: false
     label: Vite
     command: npm run dev
     restart: on-failure
@@ -182,6 +183,7 @@ workers:
     color: "#8DD6F9"
     per_worktree: true
     replaces_build: true
+    per_instance: false
     label: Laravel Mix
     command: npm run watch
     restart: on-failure
@@ -277,3 +279,7 @@ worktree:
     env:
       REDIS_PREFIX: "{{parent}}_{{branch}}_database_"
       HORIZON_PREFIX: "{{parent}}_{{branch}}_horizon:"
+instance_env:
+  APP_CONFIG_CACHE: bootstrap/cache/config-{{instance}}.php
+  APP_ROUTES_CACHE: bootstrap/cache/routes-{{instance}}.php
+  APP_EVENTS_CACHE: bootstrap/cache/events-{{instance}}.php
