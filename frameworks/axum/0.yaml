@@ -44,7 +44,7 @@ dev_server:
       binary: [mold]
       why: links the server faster than the default linker on Linux; your package manager has it
       snippet:
-        files: [.cargo/config.toml, ~/.cargo/config.toml]
+        files: [.cargo/config.toml, .cargo/config.local.toml, ~/.cargo/config.toml]
         contains: fuse-ld=mold
         content: |
           [target.'cfg(target_os = "linux")']
@@ -54,7 +54,7 @@ dev_server:
       why: caches compiled dependencies across projects and clean builds
       install: cargo install --locked sccache
       snippet:
-        files: [.cargo/config.toml, ~/.cargo/config.toml]
+        files: [.cargo/config.toml, .cargo/config.local.toml, ~/.cargo/config.toml]
         contains: sccache
         content: |
           [build]
