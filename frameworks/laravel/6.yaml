@@ -164,9 +164,11 @@ setup:
   - label: php artisan migrate
     command: php artisan migrate
     default: true
+    per_instance: true
   - label: php artisan db:seed
     command: php artisan db:seed
     default: false
+    per_instance: true
 tinker:
   command: ["artisan", "tinker"]
   execute_flag: "--execute"
@@ -245,3 +247,6 @@ instance_env:
   APP_CONFIG_CACHE: bootstrap/cache/config-{{instance}}.php
   APP_ROUTES_CACHE: bootstrap/cache/routes-{{instance}}.php
   APP_EVENTS_CACHE: bootstrap/cache/events-{{instance}}.php
+  REDIS_PREFIX: "{{instance_key}}_database_"
+  CACHE_PREFIX: "{{instance_key}}_cache"
+  HORIZON_PREFIX: "{{instance_key}}_horizon:"

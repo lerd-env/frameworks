@@ -134,6 +134,9 @@ setup:
   - label: Refresh stache
     command: php please stache:refresh
     default: true
+instance_env:
+  REDIS_PREFIX: "{{instance_key}}_database_"
+  CACHE_PREFIX: "{{instance_key}}_cache_"
 tinker:
   command: ["artisan", "tinker"]
   execute_flag: "--execute"
