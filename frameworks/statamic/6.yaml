@@ -109,6 +109,7 @@ workers:
     color: "#9135ff"
     per_worktree: true
     replaces_build: true
+    per_instance: false
     label: Vite
     command: npm run dev
     restart: on-failure
@@ -132,6 +133,13 @@ setup:
   - label: Refresh stache
     command: php please stache:refresh
     default: true
+    per_instance: true
+instance_env:
+  APP_CONFIG_CACHE: bootstrap/cache/config-{{instance}}.php
+  APP_ROUTES_CACHE: bootstrap/cache/routes-{{instance}}.php
+  APP_EVENTS_CACHE: bootstrap/cache/events-{{instance}}.php
+  REDIS_PREFIX: "{{instance_key}}-database-"
+  CACHE_PREFIX: "{{instance_key}}-cache-"
 tinker:
   command: ["artisan", "tinker"]
   execute_flag: "--execute"
