@@ -2,7 +2,8 @@ name: laravel-rust
 version: "0"
 label: Laravel for Rust
 color: "#ff2d20"
-public_dir: .
+# Vite builds into public/build and writes public/hot, where idle-suspend looks.
+public_dir: public
 
 # Built on Axum, so a project that also lists axum resolves here.
 based_on: axum
