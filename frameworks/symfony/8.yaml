@@ -97,6 +97,7 @@ workers:
     color: "#9135ff"
     per_worktree: true
     replaces_build: true
+    per_instance: false
     label: Vite
     command: npm run dev
     restart: on-failure
