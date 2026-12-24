@@ -124,7 +124,7 @@ All of it is data. None of it ships in the binary.
 | <img src=".github/logos/laravel-go.svg" width="28" height="28" alt=""> | **Laravel Go** | Go | `0` | `go.laravel.com` in go.mod |
 | <img src=".github/logos/goravel.svg" width="28" height="28" alt=""> | **Goravel** | Go | `1` | `github.com/goravel/framework` in go.mod |
 
-**Next.js** — Add the site's hostname to [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) in `next.config.*` and restart the dev server. For `https://shop.test`, use `allowedDevOrigins: ['shop.test']`. Without it, Next.js 16.5 can serve the page but block the Fast Refresh connection. Open **Doctor** in the dashboard or run `lerd site:doctor` to check for the setting. Leave the port out of the `dev` script so Next.js can use the `PORT` Lerd assigns.
+**Next.js** — Add the site's hostname to [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) in `next.config.*` and restart the dev server. For `https://shop.test`, use `allowedDevOrigins: ['shop.test', '*.shop.test']`, where the second entry covers its worktrees. Without it, Next.js 16 serves the page but blocks the dev server connection, so the page does not respond to clicks and Fast Refresh does not work. Open **Doctor** in the dashboard or run `lerd site:doctor` to check for the setting. Leave the port out of the `dev` script so Next.js can use the `PORT` Lerd assigns.
 
 Don't see yours? [Add it](#contributing) — that's what this repo is for.
 

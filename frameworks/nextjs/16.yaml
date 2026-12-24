@@ -22,6 +22,26 @@ env:
   example_file: .env.example
   format: dotenv
   url_key: none
+  services:
+    postgres:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "postgres://"
+        - key: DATABASE_URL
+          value_prefix: "postgresql://"
+      vars:
+        - "DATABASE_URL=postgresql://postgres:lerd@lerd-postgres:5432/{{site}}"
+    mysql:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "mysql://"
+      vars:
+        - "DATABASE_URL=mysql://root:lerd@lerd-mysql:3306/{{site}}"
+    redis:
+      detect:
+        - key: REDIS_URL
+      vars:
+        - "REDIS_URL=redis://lerd-redis:6379/0"
 
 composer: "false"
 npm: auto
@@ -42,6 +62,8 @@ doctor:
       command: grep -qs allowedDevOrigins next.config.js next.config.mjs next.config.ts next.config.mts
       severity: warn
       detail: >-
-        No allowedDevOrigins setting found in next.config.*. If you have not set it elsewhere,
-        add the site's hostname (for example, allowedDevOrigins: ['shop.test']) to your Next.js
-        config and restart the dev server to allow Fast Refresh.
+        No allowedDevOrigins setting found in next.config.*. Without it Next.js 16 blocks the
+        dev server connection, so pages load but do not respond to clicks and Fast Refresh does
+        not work. If you have not set it elsewhere, add the site's hostname and its worktrees
+        (for example, allowedDevOrigins: ['shop.test', '*.shop.test']) to your Next.js config
+        and restart the dev server.

@@ -22,16 +22,32 @@ env:
   example_file: .env.example
   format: dotenv
   url_key: none
+  services:
+    postgres:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "postgres://"
+        - key: DATABASE_URL
+          value_prefix: "postgresql://"
+      vars:
+        - "DATABASE_URL=postgresql://postgres:lerd@lerd-postgres:5432/{{site}}"
+    mysql:
+      detect:
+        - key: DATABASE_URL
+          value_prefix: "mysql://"
+      vars:
+        - "DATABASE_URL=mysql://root:lerd@lerd-mysql:3306/{{site}}"
+    redis:
+      detect:
+        - key: REDIS_URL
+      vars:
+        - "REDIS_URL=redis://lerd-redis:6379/0"
 
 composer: "false"
 npm: auto
 
-commands:
-  - name: build
-    label: Build
-    command: npm run build
-    description: Create a production build
-    icon: hammer
+# No Build command: next build writes to the .next the running dev server uses
+# and breaks the site until it restarts. Next.js 16 keeps the two apart.
 
 doctor:
   checks:
@@ -42,6 +58,7 @@ doctor:
       command: grep -qs allowedDevOrigins next.config.js next.config.mjs next.config.ts next.config.mts
       severity: warn
       detail: >-
-        No allowedDevOrigins setting found in next.config.*. If you have not set it elsewhere,
-        add the site's hostname (for example, allowedDevOrigins: ['shop.test']) to your Next.js
-        config and restart the dev server to allow Fast Refresh.
+        No allowedDevOrigins setting found in next.config.*. Next.js warns about cross-origin
+        requests without it, and Next.js 16 blocks them. If you have not set it elsewhere, add
+        the site's hostname and its worktrees (for example, allowedDevOrigins: ['shop.test',
+        '*.shop.test']) to your Next.js config and restart the dev server.
