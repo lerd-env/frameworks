@@ -32,3 +32,16 @@ commands:
     command: npm run build
     description: Create a production build
     icon: hammer
+
+doctor:
+  checks:
+    - name: next_dev_origins
+      type: command
+      label: Next.js development origins
+      # Check for the option without loading the project's JavaScript or TypeScript.
+      command: grep -qs allowedDevOrigins next.config.js next.config.mjs next.config.ts next.config.mts
+      severity: warn
+      detail: >-
+        No allowedDevOrigins setting found in next.config.*. If you have not set it elsewhere,
+        add the site's hostname (for example, allowedDevOrigins: ['shop.test']) to your Next.js
+        config and restart the dev server to allow Fast Refresh.
