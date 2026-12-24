@@ -44,6 +44,7 @@
 <p align="center">
   <strong>PHP first, and not only PHP</strong><br>
   <img src=".github/logos/nestjs.svg" width="44" height="44" alt="NestJS" title="NestJS">
+  <img src=".github/logos/nextjs.svg" width="44" height="44" alt="Next.js" title="Next.js">
   <img src=".github/logos/django.svg" width="44" height="44" alt="Django" title="Django">
   <img src=".github/logos/rails.svg" width="44" height="44" alt="Rails" title="Rails">
   <img src=".github/logos/axum.svg" width="44" height="44" alt="Axum" title="Axum">
@@ -54,7 +55,7 @@
 
 When you run `lerd link` on a project, Lerd detects which framework it is and pulls the matching definition from this store — then it knows how to serve it, which workers to run, how to set up its `.env`, how to scaffold it, and how to health-check it. Everything is a versioned YAML file. Add a framework here and every Lerd install can use it within 24 hours, with no new Lerd release and no Go code.
 
-That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, HydePHP, Jigsaw, Sculpin, NestJS, Django, Rails, Axum, Laravel for Rust, Laravel Go and Goravel are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
+That's the whole point: **Lerd is framework-agnostic, and this repo is where that agnosticism lives.** Laravel, Symfony, WordPress, Drupal, CakePHP, CodeIgniter, Statamic, Sulu, Winter CMS, October CMS, Magento, Tempest, Yii, Slim, Laminas, Contao, Craft CMS, Joomla!, ExpressionEngine, Kirby, HydePHP, Jigsaw, Sculpin, NestJS, Next.js, Django, Rails, Axum, Laravel for Rust, Laravel Go and Goravel are all defined here — not hardcoded in the binary — and so is whatever framework you add next.
 
 ## Not only PHP
 
@@ -115,12 +116,15 @@ All of it is data. None of it ships in the binary.
 | | Framework | Language | Versions | Detected by |
 |:-:|---|---|---|---|
 | <img src=".github/logos/nestjs.svg" width="28" height="28" alt=""> | **NestJS** | Node | `12` | `@nestjs/core` in package.json |
+| <img src=".github/logos/nextjs.svg" width="28" height="28" alt=""> | **Next.js** | Node | `16` `15` `14` | `next` in package.json |
 | <img src=".github/logos/django.svg" width="28" height="28" alt=""> | **Django** | Python | `6` | `django` in requirements.txt or pyproject.toml |
 | <img src=".github/logos/rails.svg" width="28" height="28" alt=""> | **Rails** | Ruby | `8` | `rails` in Gemfile |
 | <img src=".github/logos/axum.svg" width="28" height="28" alt=""> | **Axum** | Rust | `0` | `axum` in Cargo.toml |
 | <img src=".github/logos/laravel-rust.svg" width="28" height="28" alt=""> | **Laravel for Rust** | Rust | `0` | `laravel-rust` in Cargo.toml |
 | <img src=".github/logos/laravel-go.svg" width="28" height="28" alt=""> | **Laravel Go** | Go | `0` | `go.laravel.com` in go.mod |
 | <img src=".github/logos/goravel.svg" width="28" height="28" alt=""> | **Goravel** | Go | `1` | `github.com/goravel/framework` in go.mod |
+
+**Next.js** — Add the site's hostname to [`allowedDevOrigins`](https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins) in `next.config.*` and restart the dev server. For `https://shop.test`, use `allowedDevOrigins: ['shop.test', '*.shop.test']`, where the second entry covers its worktrees. Without it, Next.js 16 serves the page but blocks the dev server connection, so the page does not respond to clicks and Fast Refresh does not work. Open **Doctor** in the dashboard or run `lerd site:doctor` to check for the setting. Leave the port out of the `dev` script so Next.js can use the `PORT` Lerd assigns.
 
 Don't see yours? [Add it](#contributing) — that's what this repo is for.
 
