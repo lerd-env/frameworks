@@ -269,6 +269,15 @@
       ]
     },
     {
+      "name": "nextjs",
+      "label": "Next.js",
+      "versions": ["16", "15", "14"],
+      "latest": "16",
+      "detect": [
+        {"package": {"file": "package.json", "name": "next"}, "version_file": "package.json", "version_pattern": "\"next\"\\s*:\\s*\"[^0-9\"]*(\\d+)"}
+      ]
+    },
+    {
       "name": "django",
       "label": "Django",
       "versions": ["6"],
