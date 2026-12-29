@@ -116,8 +116,10 @@ install:
   label: Install Drupal
   # Both installers write settings.php, and nothing else does before them.
   missing_file: web/sites/default/settings.php
+  # Drush 15 drops drush.php and runs through Drupal's dr instead, so stay on 13
+  # until these commands call dr.
   command: &site-install >
-    test -f vendor/drush/drush/drush.php || composer require drush/drush --no-interaction || exit 1;
+    test -f vendor/drush/drush/drush.php || composer require "drush/drush:<14" --no-interaction || exit 1;
     v() { sed -n -e "s/^DB_$1=//p" -e "s/^databases\.default\.default\.$2=//p" .env 2>/dev/null | tail -n 1; };
     driver=$(v DRIVER driver);
     test -n "$driver" || { echo "no database connection in .env, run lerd env first" >&2; exit 1; };
