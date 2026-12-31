@@ -260,6 +260,15 @@
       ]
     },
     {
+      "name": "docusaurus",
+      "label": "Docusaurus",
+      "versions": ["3"],
+      "latest": "3",
+      "detect": [
+        {"package": {"file": "package.json", "name": "@docusaurus/core"}, "version_file": "package.json", "version_pattern": "\"@docusaurus/core\"\\s*:\\s*\"[^0-9\"]*(\\d+)"}
+      ]
+    },
+    {
       "name": "nestjs",
       "label": "NestJS",
       "versions": ["12"],

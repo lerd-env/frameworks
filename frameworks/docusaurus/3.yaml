@@ -1,0 +1,28 @@
+name: docusaurus
+version: "3"
+label: Docusaurus
+color: "#3ecc5f"
+public_dir: .
+
+detect:
+  - package:
+      file: package.json
+      name: "@docusaurus/core"
+    version_file: package.json
+    version_pattern: '"@docusaurus/core"\s*:\s*"[^0-9"]*(\d+)'
+
+# Docusaurus reads PORT but needs the proxy's bind address as a CLI option.
+dev_server:
+  command: sh -c 'exec node_modules/.bin/docusaurus start --host "$HOST" --no-open'
+  port: 3000
+  move_port: true
+  create: npx --yes create-docusaurus@3 --typescript --package-manager npm
+
+env:
+  file: .env
+  example_file: .env.example
+  format: dotenv
+  url_key: none
+
+composer: "false"
+npm: auto
