@@ -18,11 +18,5 @@ dev_server:
   move_port: true
   create: npx --yes create-docusaurus@3 --typescript --package-manager npm
 
-env:
-  file: .env
-  example_file: .env.example
-  format: dotenv
-  url_key: none
-
 composer: "false"
 npm: auto
